@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Generate QR code</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="tabs">
+    <button class="tab active" data-tab="url">Current page</button>
+    <button class="tab" data-tab="text">Custom text</button>
+  </div>
+
+  <section class="panel active" id="panel-url">
+    <label class="field-label">Current URL</label>
+    <textarea id="url-input" rows="3" spellcheck="false"></textarea>
+    <div class="row">
+      <button id="url-refresh" class="btn-secondary" type="button">Reload URL</button>
+      <button id="url-copy" class="btn-secondary" type="button">Copy link</button>
+    </div>
+  </section>
+
+  <section class="panel" id="panel-text">
+    <label class="field-label">Enter text</label>
+    <textarea id="text-input" rows="3" placeholder="Enter any text — a Wi-Fi password, contact info, a short note..." spellcheck="false"></textarea>
+  </section>
+
+  <div class="qr-wrap">
+    <div id="qr"></div>
+    <p id="hint" class="hint"></p>
+  </div>
+
+  <div class="row footer">
+    <label class="ec">
+      Error correction
+      <select id="ec-level">
+        <option value="L">L 7%</option>
+        <option value="M" selected>M 15%</option>
+        <option value="Q">Q 25%</option>
+        <option value="H">H 30%</option>
+      </select>
+    </label>
+    <button id="download" class="btn-primary" type="button">Download PNG</button>
+  </div>
+
+  <script src="qrcode.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
